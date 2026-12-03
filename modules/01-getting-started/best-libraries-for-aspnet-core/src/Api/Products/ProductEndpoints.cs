@@ -1,5 +1,6 @@
 using Api.Data;
 using FluentValidation;
+using FusionMapper;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Hybrid;
 
@@ -15,7 +16,6 @@ public static class ProductEndpoints
             CreateProductRequest request,
             IValidator<CreateProductRequest> validator,
             AppDbContext db,
-            ProductMapper mapper,
             CancellationToken ct) =>
         {
             var validation = await validator.ValidateAsync(request, ct);
@@ -36,14 +36,13 @@ public static class ProductEndpoints
             db.Products.Add(product);
             await db.SaveChangesAsync(ct);
 
-            return Results.Created($"/products/{product.Id}", mapper.ToDto(product));
+            return Results.Created($"/products/{product.Id}", product.Map().To<ProductDto>());
         });
 
         group.MapGet("/{id:guid}", async (
             Guid id,
             HybridCache cache,
             AppDbContext db,
-            ProductMapper mapper,
             CancellationToken ct) =>
         {
             var product = await cache.GetOrCreateAsync(
@@ -54,7 +53,7 @@ public static class ProductEndpoints
                         .AsNoTracking()
                         .FirstOrDefaultAsync(p => p.Id == id, token);
 
-                    return entity is null ? null : mapper.ToDto(entity);
+                    return entity is null ? null : entity.Map().To<ProductDto>();
                 },
                 cancellationToken: ct);
 

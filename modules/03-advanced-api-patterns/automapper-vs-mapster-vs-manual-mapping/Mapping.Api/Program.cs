@@ -1,4 +1,5 @@
 using AutoMapper;
+using FusionMapper;
 using Mapping.Api.Contracts;
 using Mapping.Api.Data;
 using Mapping.Api.Mapping.AutoMapper;
@@ -39,6 +40,12 @@ app.MapGet("/products/mapperly", (ProductMapperlyMapper mapper) =>
 {
     var product = ProductSeed.Sample();
     return mapper.ToResponse(product);
+});
+
+app.MapGet("/products/fusionmapper", () =>
+{
+    var product = ProductSeed.Sample();
+    return product.Map().To<ProductResponse>();
 });
 
 app.MapGet("/products/manual", () =>
