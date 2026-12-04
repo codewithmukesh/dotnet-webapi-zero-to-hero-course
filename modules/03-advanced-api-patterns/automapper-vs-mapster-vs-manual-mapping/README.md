@@ -35,7 +35,7 @@ Mean time, ratio against the manual baseline, and allocated bytes are reported p
 - AutoMapper 14.0.0 (last MIT version, has known security advisory GHSA-rvv3-g6hj-g44x; fix is in commercial v15+)
 - Mapster 10.0.12 (MIT)
 - Riok.Mapperly 4.3.1 (Apache-2.0, source generator)
-- FusionMapper 1.1.2 (MIT, source generator + interceptors, zero configuration - no profiles or DI registration)
+- FusionMapper 1.1.3 (MIT, source generator + interceptors, zero configuration - no profiles or DI registration)
 - BenchmarkDotNet 0.15.8
 - Scalar.AspNetCore 2.17.2
 
