@@ -1,4 +1,4 @@
-# AutoMapper vs Mapster vs Mapperly vs Manual Mapping
+# AutoMapper vs Mapster vs Mapperly vs FusionMapper vs Manual Mapping
 
 Reference implementation for the article [AutoMapper vs Mapster vs Manual Mapping in .NET 10](https://codewithmukesh.com/blog/automapper-vs-mapster-vs-manual-mapping-dotnet/).
 
@@ -8,8 +8,9 @@ Reference implementation for the article [AutoMapper vs Mapster vs Manual Mappin
   - `GET /products/automapper`
   - `GET /products/mapster`
   - `GET /products/mapperly`
+  - `GET /products/fusionmapper`
   - `GET /products/manual`
-- `Mapping.Benchmarks/` - BenchmarkDotNet project measuring all four mappers on the same `Product -> ProductResponse` projection (nested `Category` + 3 `Tag` items).
+- `Mapping.Benchmarks/` - BenchmarkDotNet project measuring all five mappers on the same `Product -> ProductResponse` projection (nested `Category` + 3 `Tag` items).
 
 ## Run the API
 
@@ -32,10 +33,11 @@ Mean time, ratio against the manual baseline, and allocated bytes are reported p
 ## Packages
 
 - AutoMapper 14.0.0 (last MIT version, has known security advisory GHSA-rvv3-g6hj-g44x; fix is in commercial v15+)
-- Mapster 7.4.0 (MIT)
-- Riok.Mapperly 4.2.1 (Apache-2.0, source generator)
-- BenchmarkDotNet 0.15.4
-- Scalar.AspNetCore 2.11.9
+- Mapster 10.0.12 (MIT)
+- Riok.Mapperly 4.3.1 (Apache-2.0, source generator)
+- FusionMapper 1.1.3 (MIT, source generator + interceptors, zero configuration - no profiles or DI registration)
+- BenchmarkDotNet 0.15.8
+- Scalar.AspNetCore 2.17.2
 
 ## License
 

@@ -6,7 +6,7 @@ A small .NET 10 shop API that uses the 12 NuGet packages from the article [Best 
 |---|-----|---------|
 | 1 | Logging | Serilog.AspNetCore |
 | 2 | Validation | FluentValidation |
-| 3 | Object mapping | Riok.Mapperly |
+| 3 | Object mapping | FusionMapper |
 | 4 | Data access | EF Core 10 (PostgreSQL) and Dapper |
 | 5 | API documentation | Scalar.AspNetCore |
 | 6 | Caching | Microsoft.Extensions.Caching.Hybrid |

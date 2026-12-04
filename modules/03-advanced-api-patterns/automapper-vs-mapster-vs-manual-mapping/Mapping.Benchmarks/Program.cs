@@ -1,6 +1,7 @@
 using AutoMapper;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
+using FusionMapper;
 using Mapping.Benchmarks.Contracts;
 using Mapping.Benchmarks.Domain;
 using Mapping.Benchmarks.Mapping.AutoMapper;
@@ -34,6 +35,9 @@ public class MappingBenchmark
 
     [Benchmark]
     public ProductResponse Mapperly() => _mapperly.ToResponse(_product);
+
+    [Benchmark]
+    public ProductResponse FusionMapper() => _product.Map().To<ProductResponse>();
 
     [Benchmark]
     public ProductResponse Mapster() => _product.Adapt<ProductResponse>(_mapsterConfig);

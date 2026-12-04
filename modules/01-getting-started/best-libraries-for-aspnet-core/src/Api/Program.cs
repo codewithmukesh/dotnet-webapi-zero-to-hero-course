@@ -22,8 +22,7 @@ builder.Host.UseSerilog((context, config) => config
 // 2. FluentValidation - registers every validator in this assembly
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 
-// 3. Mapperly - the generated mapper has no state, so one instance is enough
-builder.Services.AddSingleton<ProductMapper>();
+// 3. FusionMapper - zero-config source-generated mapping, nothing to register
 
 // 4. EF Core - the connection string is named "shopdb" and comes from the Aspire AppHost
 builder.Services.AddDbContext<AppDbContext>((services, options) =>
