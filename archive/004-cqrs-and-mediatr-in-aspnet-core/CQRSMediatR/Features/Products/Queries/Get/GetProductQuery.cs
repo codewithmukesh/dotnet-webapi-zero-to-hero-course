@@ -3,4 +3,4 @@ using MediatR;
 
 namespace CQRSMediatR.Features.Products.Queries.Get;
 
-public record GetProductQuery(Guid Id) : IRequest<ProductDto>;
+public record GetProductQuery(Guid Id) : IRequest<ProductDto?>;
